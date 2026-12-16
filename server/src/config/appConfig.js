@@ -38,15 +38,15 @@ const appEnvSchema = z
       z.coerce
         .number({
           error:
-            'PORT is not a number — use an integer between 1 and 65535, e.g. PORT=3000',
+            'PORT is not a number — use an integer between 1 and 65535, e.g. PORT=8000',
         })
         .int({
           error:
-            'PORT is not a number — use an integer between 1 and 65535, e.g. PORT=3000',
+            'PORT is not a number — use an integer between 1 and 65535, e.g. PORT=8000',
         })
         .min(1, { error: "PORT must be between 1 and 65535" })
         .max(65535, { error: "PORT must be between 1 and 65535" })
-        .default(3000)
+        .default(8000)
     ),
     // Optional at the field level on purpose: the "required" rule lives in
     // superRefine below so that a production deploy missing JWT_SECRET still

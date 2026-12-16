@@ -13,7 +13,7 @@ describe("loadConfig", () => {
   it("composes app and db config into one frozen object", () => {
     const cfg = loadConfig({ ...validEnv }, { skipLoadEnv: true });
     expect(cfg.nodeEnv).toBe("development");
-    expect(cfg.app.port).toBe(3000);
+    expect(cfg.app.port).toBe(8000);
     expect(cfg.db.driver).toBe("neon");
     expect(Object.isFrozen(cfg)).toBe(true);
   });

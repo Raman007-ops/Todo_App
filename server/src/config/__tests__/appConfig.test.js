@@ -8,7 +8,7 @@ describe("parseAppConfig", () => {
     const cfg = parseAppConfig({ ...base });
     expect(cfg).toMatchObject({
       nodeEnv: "development",
-      port: 3000,
+      port: 8000,
       allowedOrigins: ["http://localhost:5173"],
       withTimezone: true,
       isTest: false,
