@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
+import pinoHttp from "pino-http";
 import userRoutes from "./features/users/userRoutes.js";
 import todoRoutes from "./features/Todos/TodoRoutes.js";
 import accountRoutes from "./features/auth/accountRoutes.js";
@@ -10,6 +11,7 @@ import { errorHandler } from "./middleware/error-handler.js";
 import { requestIdMiddleware } from "./middleware/request-id.js";
 import rateLimit from "express-rate-limit";
 import config from "./config/index.js";
+import logger from "./config/logger.js";
 import { setupSwagger } from "./config/swagger.js";
 
 const app = express();
@@ -42,6 +44,14 @@ if (!config.app.enableRateLimit) {
 
 
 app.use(requestIdMiddleware);
+
+// HTTP request logging with correlation ID — every request gets a
+// structured log entry tying it to req.requestId (X-Request-Id).
+app.use(pinoHttp({
+  logger,
+  genReqId: (req) => req.requestId,
+  redact: ['password', 'passwor*', '*token*', '*credential*', 'authorization', 'auth'],
+}));
 
 app.get("/", (req, res) => {
   res.send("Todo API Running");
